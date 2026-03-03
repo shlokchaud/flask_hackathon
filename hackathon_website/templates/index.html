@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}PCR Hackathon{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="card animate" style="text-align: center; padding: 3.5rem 2rem;">
+    <p style="color: var(--accent-color); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.75rem;">Welcome to</p>
+    <h1 style="font-size: 3rem;"><span class="gradient">PCR Hackathon</span></h1>
+    <p style="font-size: 1.15rem; max-width: 600px; margin: 1rem auto 2rem;">
+        Build, collaborate, and ship. Your team's launchpad for turning ideas into working software.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/progress" class="btn btn-accent">View Progress Tracker →</a>
+        <a href="/about" class="btn btn-outline">About Your Team</a>
+    </div>
+</div>
+
+<!-- Team Section -->
+<div class="card animate" style="animation-delay: 0.1s;">
+    <h2>Team {{ team_name }} 👥</h2>
+    <p>Meet the people making it happen.</p>
+    <div class="team-grid">
+        {% for member in team_members %}
+        <div class="member-card">
+            <div class="member-emoji">{{ member.emoji }}</div>
+            <h3>{{ member.name }}</h3>
+            <p>{{ member.role }}</p>
+            <!-- CHALLENGE: Add member skills or social links! -->
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ================================================ -->
+<!-- 🔗 BEGINNER CHALLENGE: Quick Links              -->
+<!-- ================================================ -->
+<!-- These four cards are just placeholders — they don't link anywhere yet. -->
+<!-- Your task: Make each card clickable by wrapping it in an <a> tag.      -->
+<!-- Example: <a href="/progress" style="text-decoration: none;"> ... </a>  -->
+<!-- Also remove the "opacity: 0.6" and change "cursor: default" to         -->
+<!-- "cursor: pointer" once you've added the link.                          -->
+<div class="card animate" style="animation-delay: 0.2s;">
+    <h2>Quick Links ⚡</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        <!-- 🔗 TODO: Wrap this <div> in <a href="/progress" style="text-decoration: none;"> -->
+        <!--       and remove opacity: 0.6 / change cursor: default to cursor: pointer     -->
+        <div style="background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem; text-align: center; transition: all 0.2s; cursor: default; opacity: 0.6;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📋</div>
+            <div style="color: #fff; font-weight: 600; font-size: 0.9rem;">Progress Tracker</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.25rem;">Manage work tickets</div>
+        </div>
+        <!-- 🔗 TODO: Wrap this <div> in <a href="/gallery" style="text-decoration: none;"> -->
+        <div style="background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem; text-align: center; transition: all 0.2s; cursor: default; opacity: 0.6;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🖼️</div>
+            <div style="color: #fff; font-weight: 600; font-size: 0.9rem;">Gallery</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.25rem;">Showcase your work</div>
+        </div>
+        <!-- 🔗 TODO: Wrap this <div> in <a href="/guestbook" style="text-decoration: none;"> -->
+        <div style="background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem; text-align: center; transition: all 0.2s; cursor: default; opacity: 0.6;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+            <div style="color: #fff; font-weight: 600; font-size: 0.9rem;">Guestbook</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.25rem;">Leave a message</div>
+        </div>
+        <!-- 🔗 TODO: Wrap this <div> in <a href="/about" style="text-decoration: none;"> -->
+        <div style="background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem; text-align: center; transition: all 0.2s; cursor: default; opacity: 0.6;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📖</div>
+            <div style="color: #fff; font-weight: 600; font-size: 0.9rem;">About</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.25rem;">Your team story</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

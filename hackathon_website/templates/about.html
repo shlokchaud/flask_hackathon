@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}About - PCR Hackathon{% endblock %}
+
+{% block content %}
+<div class="card animate">
+    <h1><span class="gradient">About Us</span></h1>
+
+    <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+        <!-- ================================================ -->
+        <!-- 📖 BEGINNER CHALLENGE: About Page                -->
+        <!-- ================================================ -->
+        <!-- Replace this placeholder text with your own!     -->
+        <!-- Pick one (or combine):                           -->
+        <!--   Option A: About your current ticket / sprint   -->
+        <!--   Option B: Your team's roadmap and goals        -->
+        <!--   Option C: Introduce your team members          -->
+        <!-- ================================================ -->
+        We're a team of builders participating in the PCR Hackathon.
+        Tell your story here — what drives you, what you're building, and where you're headed.
+    </p>
+
+    <h2 style="margin-top: 2rem;">Our Tech Stack 🛠️</h2>
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+        <span class="badge">🐍 Python</span>
+        <span class="badge">🌶️ Flask</span>
+        <span class="badge badge-accent">🎨 CSS3</span>
+        <span class="badge badge-accent">✨ JavaScript</span>
+        <!-- CHALLENGE: Add more technologies you're using! -->
+    </div>
+
+    <h2 style="margin-top: 2rem;">What We're Building 🚀</h2>
+    <p>
+        Describe your project here. What problem does it solve? Who is it for?
+        Check out the challenges in the README to see what you can add.
+    </p>
+</div>
+
+<div class="card animate" style="animation-delay: 0.1s;">
+    <h2>Project Timeline ⏰</h2>
+
+    <div style="margin-top: 1.5rem;">
+        <div style="display: flex; align-items: center; margin-bottom: 1.25rem;">
+            <div style="width: 38px; height: 38px; background: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.85rem; margin-right: 1rem; flex-shrink: 0;">1</div>
+            <div>
+                <strong style="color: #fff;">Project Setup</strong>
+                <p style="font-size: 0.9rem;">Initial repository and basic structure <span class="badge badge-accent" style="font-size: 0.7rem;">Done</span></p>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; margin-bottom: 1.25rem;">
+            <div style="width: 38px; height: 38px; background: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.85rem; margin-right: 1rem; flex-shrink: 0;">2</div>
+            <div>
+                <strong style="color: #fff;">Core Features</strong>
+                <p style="font-size: 0.9rem;">Building the main functionality <span class="badge" style="font-size: 0.7rem;">In Progress</span></p>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; margin-bottom: 1.25rem;">
+            <div style="width: 38px; height: 38px; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-weight: 700; font-size: 0.85rem; margin-right: 1rem; flex-shrink: 0;">3</div>
+            <div>
+                <strong style="color: #fff;">Polish & Demo</strong>
+                <p style="font-size: 0.9rem;">Final touches and presentation</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHALLENGE: Add your actual timeline! -->
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Guestbook - PCR Hackathon{% endblock %}
+
+{% block content %}
+<div class="card animate">
+    <h1><span class="gradient">Guestbook</span> 📝</h1>
+    <p style="margin-bottom: 1.5rem;">Leave us a message! We'd love to hear from you.</p>
+
+    <form action="/guestbook/sign" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <textarea name="message" rows="4" placeholder="Your Message..." required></textarea>
+        <button type="submit" class="btn">Sign Guestbook ✍️</button>
+    </form>
+</div>
+
+<div class="card animate" style="animation-delay: 0.1s;">
+    <h2>Messages ({{ messages|length }}) 💬</h2>
+
+    {% if messages %}
+        <div style="margin-top: 1.5rem;">
+            {% for msg in messages|reverse %}
+            <div style="background: var(--surface-color); padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 0.75rem; border-left: 3px solid var(--secondary-color);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <strong style="color: #fff;">{{ msg.name }}</strong>
+                    <span style="color: var(--text-muted); font-size: 0.8rem;">{{ msg.timestamp }}</span>
+                </div>
+                <p style="font-size: 0.95rem;">{{ msg.message }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="margin-top: 1rem;">No messages yet. Be the first to sign! 🎉</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // CHALLENGE: Add real-time message updates using the API!
+    // Hint: Use fetch('/api/messages') to get messages
+</script>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - PCR Hackathon{% endblock %}
+
+{% block extra_css %}
+<style>
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+    }
+
+    .gallery-item {
+        background: var(--surface-color);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: all 0.2s;
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-3px);
+        border-color: var(--secondary-color);
+    }
+
+    .gallery-placeholder {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: linear-gradient(135deg, var(--surface-color), var(--card-bg));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+    }
+
+    .gallery-caption {
+        padding: 1rem 1.25rem;
+    }
+
+    .gallery-caption h3 {
+        font-size: 0.95rem;
+        color: #fff;
+        margin-bottom: 0.25rem;
+    }
+
+    .gallery-caption p {
+        font-size: 0.8rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card animate">
+    <h1><span class="gradient">Gallery</span> 🖼️</h1>
+    <p>Showcase your screenshots, designs, and progress visuals.</p>
+
+    <div class="gallery-grid">
+        <!-- ================================================ -->
+        <!-- 🖼️ INTERMEDIATE CHALLENGE: Gallery Page          -->
+        <!-- ================================================ -->
+        <!-- Replace these emoji placeholders with real images! -->
+        <!-- Steps:                                             -->
+        <!--   1. Drop your images into the assets/images/ folder -->
+        <!--   2. Replace the <div class="gallery-placeholder"> with: -->
+        <!--      <img src="/assets/images/your-image.png" alt="Description"> -->
+        <!--   3. Update the captions below each image          -->
+        <!-- ================================================ -->
+
+        <div class="gallery-item">
+            <div class="gallery-placeholder">🏗️</div>
+            <div class="gallery-caption">
+                <h3>Project Setup</h3>
+                <p>Getting the initial structure ready</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <div class="gallery-placeholder">🎨</div>
+            <div class="gallery-caption">
+                <h3>UI Design</h3>
+                <p>Designing the user interface</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <div class="gallery-placeholder">⚡</div>
+            <div class="gallery-caption">
+                <h3>Feature Build</h3>
+                <p>Implementing core features</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <div class="gallery-placeholder">🚀</div>
+            <div class="gallery-caption">
+                <h3>Launch Day</h3>
+                <p>Ready to ship!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card animate" style="animation-delay: 0.1s;">
+    <h2>How to Add Images</h2>
+    <p style="margin-bottom: 0.75rem;">Drop your images into the <code style="background: var(--surface-color); padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.85rem;">assets/images/</code> folder, then reference them:</p>
+    <div style="background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 10px; padding: 1rem; font-family: monospace; font-size: 0.85rem; color: var(--accent-color); overflow-x: auto;">
+        &lt;img src="/assets/images/your-image.png" alt="Description"&gt;
+    </div>
+</div>
+{% endblock %}

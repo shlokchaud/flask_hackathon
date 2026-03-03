@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block title %}Progress - PCR Hackathon{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Progress Bar */
+    .progress-wrapper {
+        margin: 1.5rem 0;
+    }
+
+    .progress-bar-bg {
+        width: 100%;
+        height: 28px;
+        background: var(--surface-color);
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        position: relative;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        border-radius: 14px;
+        transition: width 0.6s ease;
+        min-width: 0;
+    }
+
+    .progress-label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+
+    .progress-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.75rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    /* Ticket Cards */
+    .ticket {
+        background: var(--surface-color);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        transition: border-color 0.2s;
+    }
+
+    .ticket:hover {
+        border-color: rgba(27, 149, 224, 0.3);
+    }
+
+    .ticket-done {
+        opacity: 0.6;
+        border-color: rgba(0, 201, 167, 0.25);
+    }
+
+    .ticket-done .ticket-title {
+        text-decoration: line-through;
+        color: var(--text-muted);
+    }
+
+    .ticket-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .ticket-title {
+        font-weight: 600;
+        color: #fff;
+        font-size: 0.95rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .ticket-meta {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .ticket-actions form {
+        display: inline;
+    }
+
+    .btn-complete {
+        padding: 0.4rem 0.9rem;
+        font-size: 0.8rem;
+        background: var(--accent-color);
+        color: #0a0e17;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .btn-complete:hover {
+        background: #00b396;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        border-radius: 6px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .status-todo {
+        background: rgba(27, 149, 224, 0.15);
+        color: var(--secondary-color);
+    }
+
+    .status-done {
+        background: rgba(0, 201, 167, 0.15);
+        color: var(--accent-color);
+    }
+
+    /* Add Ticket Form */
+    .add-ticket-form {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 0.75rem;
+        align-items: start;
+    }
+
+    .add-ticket-form input,
+    .add-ticket-form select {
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+        .add-ticket-form {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Progress Overview -->
+<div class="card animate">
+    <h1><span class="gradient">Progress Tracker</span> 📋</h1>
+    <p>Track your team's work tickets. Complete tickets to fill the progress bar!</p>
+
+    <div class="progress-wrapper">
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: {{ percent }}%;"></div>
+            <span class="progress-label">{{ percent }}%</span>
+        </div>
+        <div class="progress-stats">
+            <span>{{ completed }} of {{ total }} tickets completed</span>
+            <span>{% if percent == 100 %}🎉 All done!{% elif percent >= 50 %}🔥 Great progress!{% elif percent > 0 %}💪 Keep going!{% else %}🚀 Get started!{% endif %}</span>
+        </div>
+    </div>
+</div>
+
+<!-- ====================================================== -->
+<!-- 📊 CHALLENGE 1 · Step 2 of 3  (file: progress.html)     -->
+<!-- ====================================================== -->
+<!-- GOAL: Wire up the "Create Work Ticket" form so it       -->
+<!-- actually submits data to the backend route you just     -->
+<!-- created in Step 1.                                      -->
+<!--                                                         -->
+<!-- What to do:                                              -->
+<!--   1. In the <form> tag below, change action="#"          -->
+<!--      to action="/progress/add"                           -->
+<!--   2. Remove the onsubmit="alert(...)" part so the form   -->
+<!--      actually submits instead of showing a popup         -->
+<!--                                                         -->
+<!-- ✅ DONE? Next go to: app.py                              -->
+<!--    → Look for "CHALLENGE 1 · Step 3 of 3"              -->
+<!-- ====================================================== -->
+<div class="card animate" style="animation-delay: 0.1s;">
+    <h2>Create Work Ticket ➕</h2>
+    <!-- ↓↓↓ This is the form you need to fix in Challenge 1 · Step 2 ↓↓↓ -->
+    <!-- Change action="#" → action="/progress/add" and remove the onsubmit="alert(...)" -->
+    <form action="#" method="POST" onsubmit="alert('This form is not wired up yet! Complete Challenge 1 · Step 1 in app.py first, then come back here for Step 2.'); return false;" style="margin-top: 1rem;">
+        <div class="add-ticket-form">
+            <input type="text" name="title" placeholder="Ticket title (e.g. Build gallery page)" required>
+            <select name="assignee" required>
+                <option value="" disabled selected>Assign to...</option>
+                {% for member in team_members %}
+                <option value="{{ member.name }}">{{ member.emoji }} {{ member.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-accent">Add Ticket</button>
+        </div>
+    </form>
+</div>
+
+<!-- ====================================================== -->
+<!-- 📊 CHALLENGE 2  (file: progress.html — no changes needed here!) -->
+<!-- ====================================================== -->
+<!-- This ticket list works automatically once Challenge 1   -->
+<!-- is complete. Each ticket shows a "✓ Complete" button     -->
+<!-- that POSTs to /progress/complete/<ticket_id>.            -->
+<!--                                                         -->
+<!-- The button is already wired up in the HTML below —      -->
+<!-- you just need to create the matching route in app.py.   -->
+<!--                                                         -->
+<!-- → Go to: app.py                                         -->
+<!--   Look for "CHALLENGE 2 · Step 1 of 1"                 -->
+<!-- ====================================================== -->
+<div class="card animate" style="animation-delay: 0.2s;">
+    <h2>Work Tickets</h2>
+
+    {% set todo_tickets = tickets | selectattr('status', 'equalto', 'todo') | list %}
+    {% set done_tickets = tickets | selectattr('status', 'equalto', 'done') | list %}
+
+    {% if todo_tickets %}
+    <h3 style="font-size: 0.85rem; color: var(--secondary-color); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 1.25rem;">Open ({{ todo_tickets|length }})</h3>
+    {% for ticket in todo_tickets %}
+    <div class="ticket">
+        <div class="ticket-info">
+            <div class="ticket-title">{{ ticket.title }}</div>
+            <div class="ticket-meta">
+                <span>👤 {{ ticket.assignee }}</span>
+                <span class="status-badge status-todo">To Do</span>
+                <span>{{ ticket.created }}</span>
+            </div>
+        </div>
+        <div class="ticket-actions">
+            <!-- 📊 Challenge 2: This button POSTs to /progress/complete/<id> — create that route in app.py (look for "CHALLENGE 2 · Step 1 of 1") -->
+            <form action="/progress/complete/{{ ticket.id }}" method="POST">
+                <button type="submit" class="btn-complete">✓ Complete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if done_tickets %}
+    <h3 style="font-size: 0.85rem; color: var(--accent-color); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 1.5rem;">Completed ({{ done_tickets|length }})</h3>
+    {% for ticket in done_tickets %}
+    <div class="ticket ticket-done">
+        <div class="ticket-info">
+            <div class="ticket-title">{{ ticket.title }}</div>
+            <div class="ticket-meta">
+                <span>👤 {{ ticket.assignee }}</span>
+                <span class="status-badge status-done">Done</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if not tickets %}
+    <p style="margin-top: 1.25rem; text-align: center; padding: 2rem 0;">
+        No tickets yet — build the backend to make this work! 🔧
+    </p>
+    {% endif %}
+</div>
+{% endblock %}

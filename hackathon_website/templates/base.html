@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PCR Hackathon{% endblock %}</title>
+    <style>
+        /* ============================================
+           CSS STYLES - Customize these!
+           ============================================ */
+
+        :root {
+            /* ============================================ */
+            /* 🎨 BEGINNER CHALLENGE: Change Page Colours   */
+            /* Edit these CSS variables to change the whole  */
+            /* site's colour scheme. Try different hex codes!*/
+            /* ============================================ */
+            --primary-color: #0f4c81;
+            --secondary-color: #1b95e0;
+            --accent-color: #00c9a7;
+            --background-color: #0a0e17;
+            --surface-color: #131a2b;
+            --text-color: #e0e6ed;
+            --text-muted: #8892a4;
+            --card-bg: #1a2235;
+            --border-color: rgba(27, 149, 224, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background-color);
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        /* Nav */
+        nav {
+            background: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.85rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo img {
+            height: 28px;
+            width: auto;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--secondary-color);
+            background: rgba(27, 149, 224, 0.1);
+        }
+
+        /* Main */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #fff;
+        }
+
+        h1 span.gradient {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        p {
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.6rem;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #1583c7;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 18px rgba(27, 149, 224, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-outline:hover {
+            background: rgba(27, 149, 224, 0.1);
+        }
+
+        .btn-accent {
+            background: var(--accent-color);
+            color: #0a0e17;
+        }
+
+        .btn-accent:hover {
+            background: #00b396;
+            box-shadow: 0 4px 18px rgba(0, 201, 167, 0.3);
+        }
+
+        /* Inputs */
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: var(--surface-color);
+            color: var(--text-color);
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .member-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 14px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--secondary-color);
+        }
+
+        .member-emoji {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-card h3 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .member-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Tags / Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(27, 149, 224, 0.12);
+            color: var(--secondary-color);
+            border: 1px solid rgba(27, 149, 224, 0.2);
+        }
+
+        .badge-accent {
+            background: rgba(0, 201, 167, 0.12);
+            color: var(--accent-color);
+            border-color: rgba(0, 201, 167, 0.2);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeIn 0.45s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 0.75rem;
+                padding: 0.75rem 1rem;
+            }
+            nav ul {
+                gap: 0.15rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            main {
+                padding: 1.5rem 1rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <!-- ================================================ -->
+            <!-- 🐴 BEGINNER CHALLENGE: Lloyds Horse Logo         -->
+            <!-- ================================================ -->
+            <!-- Replace the ⚡ emoji below with the Lloyds Horse logo. -->
+            <!-- Steps:                                                 -->
+            <!--   1. Drop your logo image into the assets/logos/ folder -->
+            <!--   2. Replace the ⚡ with an <img> tag like this:        -->
+            <!--      <img src="/assets/logos/lloyds-horse.png" alt="Logo"> -->
+            <!--   3. The .logo img CSS already sets height: 28px        -->
+            <!-- ================================================ -->
+            ⚡ PCR Hackathon
+        </div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/guestbook">Guestbook</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/progress">Progress</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Built with ⚡ at PCR Hackathon 2026</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
